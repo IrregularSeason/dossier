@@ -1,0 +1,368 @@
+/* ─────────────────────────────────────────────────────────────
+   档案纸感 — 全部样式都在这个文件里，约 300 行，无框架。
+   改动顺序建议：先 token（:root），再版式（.row / .sheet），最后细节。
+   ───────────────────────────────────────────────────────────── */
+
+/* 自托管宋体子集（scripts/subset-fonts.mjs 生成）。
+   文件缺失时浏览器会静默回落到系统宋体，不会报错、不会白屏。 */
+@font-face {
+  font-family: "Dossier Serif";
+  src: url("/fonts/noto-serif-sc.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  --desk: #e5ddce;
+  --paper: #f2ece1;
+  --paper-2: #eae2d4;
+  --ink: #211d17;
+  --ink-soft: #5d5547;
+  --ink-faint: #726858;
+  --rule: #cfc3ac;
+  --rule-soft: #ded5c4;
+  --accent: #8c3b2e;
+
+  /* 拉丁走 Iowan（macOS 自带），汉字落到自托管子集，再落到系统宋体 */
+  --serif: "Iowan Old Style", Palatino, "Dossier Serif", "Songti SC", "STSong",
+    "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  --mono: ui-monospace, "SF Mono", Menlo, "Roboto Mono", "Courier New", monospace;
+
+  --fs-label: 10.5px;
+  --fs-body: 16px;
+  --gap: clamp(20px, 4.5vw, 64px);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: var(--fs-body);
+  line-height: 1.95;
+  letter-spacing: 0.012em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 纸张颗粒：唯一的「做旧」手段，多一分就假 */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  pointer-events: none;
+  opacity: 0.55;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+::selection { background: #dcc9a8; color: var(--ink); }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
+
+/* ── 纸张 ── */
+.sheet {
+  position: relative;
+  max-width: 1080px;
+  margin: clamp(0px, 3vw, 40px) auto;
+  padding: clamp(28px, 5vw, 72px) var(--gap) clamp(32px, 5vw, 64px);
+  background: var(--paper);
+  border: 1px solid #d9cfbc;
+  box-shadow: 0 1px 2px rgba(40, 30, 20, 0.05), 0 24px 60px -32px rgba(60, 45, 30, 0.45);
+}
+@media (min-width: 1100px) { .sheet { margin-block: 40px; } }
+@media (max-width: 1100px) { .sheet { border-left: 0; border-right: 0; margin: 0; } }
+
+/* 裁切标记 */
+.crop {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border: 0 solid #ab9f8b;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.crop.tl { top: 12px; left: 12px; border-top-width: 1px; border-left-width: 1px; }
+.crop.tr { top: 12px; right: 12px; border-top-width: 1px; border-right-width: 1px; }
+.crop.bl { bottom: 12px; left: 12px; border-bottom-width: 1px; border-left-width: 1px; }
+.crop.br { bottom: 12px; right: 12px; border-bottom-width: 1px; border-right-width: 1px; }
+@media (max-width: 640px) { .crop { display: none; } }
+
+/* ── 报头 ── */
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  margin-bottom: clamp(48px, 8vw, 92px);
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+}
+.masthead span { white-space: nowrap; }
+.masthead .no { color: var(--ink); letter-spacing: 0.1em; }
+
+/* ── 两栏版式：左 170px 边栏，右正文 ── */
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 170px) minmax(0, 1fr);
+  gap: clamp(18px, 4vw, 64px);
+  align-items: start;
+}
+@media (max-width: 760px) {
+  .row { grid-template-columns: 1fr; gap: 16px; }
+  .hero .note { display: none; }
+}
+
+.rail { padding-top: 0.45em; }
+.label {
+  display: block;
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.18em;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  line-height: 1.6;
+}
+.label b { display: block; color: var(--accent); font-weight: 400; letter-spacing: 0.14em; }
+
+.note {
+  margin: 22px 0 0;
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: var(--ink-faint);
+  max-width: 22ch;
+}
+.note::before { content: "※ "; }
+
+/* ── 命题 ── */
+.hero { margin-bottom: clamp(60px, 10vw, 120px); position: relative; }
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.85rem, 5.4vw, 3.85rem);
+  line-height: 1.24;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+  max-width: 15em;
+  font-feature-settings: "palt" 1;
+}
+h1 em {
+  font-style: normal;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 0.04em;
+}
+
+/* 正文来自 Markdown，所以是 .lead + p */
+.lead {
+  margin: clamp(24px, 3vw, 38px) 0 0;
+  max-width: 34em;
+  font-size: clamp(15px, 1.35vw, 17.5px);
+  line-height: 1.95;
+  color: var(--ink-soft);
+}
+.lead p { margin: 0 0 0.45em; }
+.lead p:last-child { margin-bottom: 0; }
+.lead strong { color: var(--ink); font-weight: 600; }
+
+.stamp {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 9px 13px 8px;
+  border: 2px solid var(--accent);
+  outline: 1px solid var(--accent);
+  outline-offset: 2.5px;
+  transform: rotate(-5.5deg);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.34em;
+  line-height: 1;
+  text-indent: 0.34em;
+  opacity: 0.9;
+  mix-blend-mode: multiply;
+}
+
+/* ── 区块 ── */
+section { padding-top: clamp(30px, 4vw, 48px); border-top: 1px solid var(--rule); }
+section + section { margin-top: clamp(52px, 8vw, 96px); }
+
+.sec-title {
+  margin: 0 0 clamp(28px, 4vw, 44px);
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* ── 物证 ── */
+.item {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: clamp(12px, 2vw, 26px);
+  padding: clamp(22px, 3vw, 34px) 0;
+  border-top: 1px dotted var(--rule);
+}
+.item:first-of-type { border-top: 0; padding-top: 0; }
+.item:last-of-type { padding-bottom: 0; }
+
+.num {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+  padding-top: 0.55em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tag {
+  display: inline-block;
+  margin-bottom: 9px;
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  border-bottom: 1px solid rgba(140, 59, 46, 0.35);
+  padding-bottom: 4px;
+}
+.tag.muted { color: var(--ink-soft); border-bottom-color: var(--rule); }
+
+.item h3 {
+  margin: 0 0 12px;
+  font-size: clamp(1.18rem, 2.05vw, 1.5rem);
+  line-height: 1.55;
+  font-weight: 600;
+  text-wrap: pretty;
+}
+.item p { margin: 0; max-width: 36em; color: var(--ink-soft); font-size: 15.5px; line-height: 1.95; }
+
+.cost {
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.85;
+  letter-spacing: 0.03em;
+  color: var(--ink-faint);
+  max-width: 46em;
+}
+.cost span { color: var(--accent); opacity: 0.85; }
+
+sup.fn {
+  font-size: 0.62em;
+  line-height: 0;
+  vertical-align: super;
+  color: var(--accent);
+}
+
+/* ── 时间线 ── */
+.log { list-style: none; margin: 0; padding: 0; max-width: 44em; }
+.log li {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: clamp(12px, 3vw, 28px);
+  padding: 9px 0;
+  align-items: baseline;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.log li:last-child { border-bottom: 0; }
+.log time {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.log .what { font-size: 15.5px; line-height: 1.75; color: var(--ink-soft); }
+.log .now .what { color: var(--ink); }
+.log .now time { color: var(--accent); }
+.log .dropped .what {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(114, 104, 88, 0.55);
+  color: var(--ink-faint);
+}
+.log .dropped time { color: var(--ink-faint); opacity: 0.75; }
+
+/* ── 联系 ── */
+.contact .big {
+  margin: 0 0 clamp(18px, 2.5vw, 26px);
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  line-height: 1.6;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  max-width: 20em;
+  text-wrap: balance;
+}
+.mail {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: clamp(14px, 1.6vw, 17px);
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 3px;
+  color: var(--ink);
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.mail:hover { background: rgba(140, 59, 46, 0.08); color: var(--accent); }
+
+.fine {
+  margin: clamp(22px, 3vw, 32px) 0 0;
+  font-size: 13px;
+  line-height: 2;
+  color: var(--ink-faint);
+  max-width: 30em;
+}
+
+/* ── 脚注 / 版记 ── */
+.footnote {
+  margin-top: clamp(56px, 8vw, 92px);
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: var(--ink-faint);
+  max-width: 44em;
+}
+.footnote b { color: var(--accent); font-weight: 400; margin-right: 0.4em; }
+
+.colophon {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  justify-content: space-between;
+  margin-top: clamp(40px, 6vw, 64px);
+  padding-top: 14px;
+  border-top: 1px solid var(--ink);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+  line-height: 1.9;
+}
+.colophon p { margin: 0; max-width: 52em; }
+
+/* ── 打印：A4 单页 ── */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #fff; }
+  body::after { display: none; }
+  .sheet { margin: 0; border: 0; box-shadow: none; max-width: none; padding: 0; }
+  .crop { display: none; }
+  section { break-inside: avoid; }
+  .item { break-inside: avoid; }
+  a { color: inherit; }
+}

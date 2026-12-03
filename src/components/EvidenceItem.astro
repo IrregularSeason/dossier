@@ -1,0 +1,27 @@
+---
+/**
+ * 一件物证：编号 / 标签 / 标题 / 事实 / 代价。
+ * 「代价」那一行是整页最容易被记住的部分，别省。
+ */
+import type { CollectionEntry } from 'astro:content';
+
+type Evidence = CollectionEntry<'dossiers'>['data']['evidence'][number];
+
+interface Props {
+  item: Evidence;
+}
+
+const { item } = Astro.props;
+---
+
+<article class="item">
+  <span class="num">{item.no}</span>
+  <div>
+    <span class:list={['tag', item.tone === 'muted' && 'muted']}>{item.tag}</span>
+    <h3>
+      {item.title}{item.fn && <sup class="fn">†</sup>}
+    </h3>
+    <p>{item.body}</p>
+    <p class="cost"><span>{item.costLabel}</span> —— {item.cost}</p>
+  </div>
+</article>

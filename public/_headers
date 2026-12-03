@@ -1,0 +1,13 @@
+# Cloudflare Pages 响应头
+# 字体文件名固定，内容会随文案变化（重新子集化），所以不用 immutable：
+# 1 天缓存 + SWR，改完字最多一天自然生效，repeat visit 走 304 几乎无成本。
+
+/fonts/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), camera=(), microphone=()
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'

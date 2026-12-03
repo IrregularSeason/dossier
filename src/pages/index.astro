@@ -1,0 +1,13 @@
+---
+import { getEntry } from 'astro:content';
+import Dossier from '../layouts/Dossier.astro';
+
+// 首页 = 第一份档案。以后要多份档案，加一个 /[...slug].astro 即可，布局不用改。
+const entry = await getEntry('dossiers', 'no-037');
+
+if (!entry) {
+  throw new Error('找不到档案 no-037，检查 src/content/dossiers/');
+}
+---
+
+<Dossier entry={entry} />

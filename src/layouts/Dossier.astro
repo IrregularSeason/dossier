@@ -1,0 +1,129 @@
+---
+/**
+ * <Dossier entry={...} />
+ * 一份档案的完整版式。所有内容来自 content collection 的 frontmatter + markdown 正文，
+ * 布局本身不含文案 —— 加新档案不需要碰这个文件。
+ */
+import { render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Row from '../components/Row.astro';
+import EvidenceItem from '../components/EvidenceItem.astro';
+import '../styles/dossier.css';
+
+interface Props {
+  entry: CollectionEntry<'dossiers'>;
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+
+/** 行内标记：**强调** → <em>，其余转义。标题只允许这一种标记。 */
+const inline = (s: string) =>
+  s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\*\*(.+?)\*\*/g, '<em>$1</em>');
+
+const headline = d.headline.split('\n').map(inline).join('<br>');
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{d.title}</title>
+    <meta name="description" content={d.description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="color-scheme" content="light" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={d.title} />
+    <meta property="og:description" content={d.description} />
+    <link
+      rel="preload"
+      href="/fonts/noto-serif-sc.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+  </head>
+
+  <body>
+    <main class="sheet">
+      <i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i>
+
+      <header class="masthead">
+        <span class="no">档案 No. {d.no}</span>
+        <span>建档 {d.created}</span>
+        <span>最后校对 {d.updated}</span>
+        <span>共 1 张 · 无下一页</span>
+      </header>
+
+      <!-- 01 命题 -->
+      <Row no="01" label="命题" note={d.heroNote} variant="hero">
+        <Fragment slot="rail">
+          <span class="stamp" aria-hidden="true">{d.stamp}</span>
+        </Fragment>
+
+        <h1 set:html={headline} />
+        <div class="lead"><Content /></div>
+      </Row>
+
+      <!-- 02 物证 -->
+      <section>
+        <Row no="02" label="物证" note={d.evidenceNote}>
+          <h2 class="sec-title">{d.evidenceLabel}</h2>
+          {d.evidence.map((item) => <EvidenceItem item={item} />)}
+        </Row>
+      </section>
+
+      <!-- 03 时间线 -->
+      <section>
+        <Row no="03" label="时间线" note={d.logNote}>
+          <h2 class="sec-title">{d.logTitle}</h2>
+          <ol class="log">
+            {
+              d.timeline.map((t) => (
+                <li class:list={[t.state !== 'plain' && t.state]}>
+                  <time datetime={t.date}>{t.label}</time>
+                  <span class="what">{t.text}</span>
+                </li>
+              ))
+            }
+          </ol>
+        </Row>
+      </section>
+
+      <!-- 04 联系 -->
+      <section>
+        <Row no="04" label="联系" note={d.contactNote}>
+          <div class="contact">
+            <p class="big">{d.contact.line}</p>
+            <a class="mail" href={`mailto:${d.contact.email}`}>{d.contact.email}</a>
+            <p class="fine">
+              {d.contact.fine.map((line, i) => (
+                <>{i > 0 && <br />}{line}</>
+              ))}
+            </p>
+          </div>
+        </Row>
+      </section>
+
+      {
+        d.footnote && (
+          <p class="footnote">
+            <b>†</b>
+            {d.footnote}
+          </p>
+        )
+      }
+
+      <footer class="colophon">
+        {d.colophon.map((line) => <p>{line}</p>)}
+      </footer>
+    </main>
+  </body>
+</html>

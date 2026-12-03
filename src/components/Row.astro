@@ -1,0 +1,25 @@
+---
+/**
+ * 一行版式：左 170px 边栏（编号 / 旁注）+ 右正文。
+ * 整个页面的“档案感”大半来自这个非对称栅格，改宽度要谨慎。
+ */
+interface Props {
+  no?: string;
+  label: string;
+  note?: string;
+  variant?: string;
+}
+
+const { no, label, note, variant } = Astro.props;
+---
+
+<div class:list={['row', variant]}>
+  <div class="rail">
+    <slot name="rail" />
+    <span class="label"><b>{no}</b>{label}</span>
+    {note && <p class="note">{note}</p>}
+  </div>
+  <div class="main">
+    <slot />
+  </div>
+</div>

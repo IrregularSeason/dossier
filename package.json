@@ -1,0 +1,19 @@
+{
+  "name": "dossier",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "档案纸感个人页 — Astro 静态站",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "npm run fonts && astro build",
+    "fonts": "node scripts/subset-fonts.mjs",
+    "preview": "astro preview",
+    "pdf": "node scripts/print-pdf.mjs",
+    "deploy": "npm run build && npx wrangler pages deploy dist --project-name=dossier"
+  },
+  "devDependencies": {
+    "astro": "^7.4.14",
+    "subset-font": "^2.10.0"
+  }
+}
