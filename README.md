@@ -2,6 +2,8 @@
 
 一页式个人档案。Astro 静态输出，**页面 0 行 JS**，字体自托管并子集化。
 
+**线上**：https://irregularseason.github.io/dossier/ （推 `main` 自动部署）
+
 ```bash
 npm install
 npm run dev        # localhost:4321
