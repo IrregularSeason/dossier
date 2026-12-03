@@ -29,7 +29,8 @@ jobs:
 
       # CI 里没有 24 MB 的源字体，npm run fonts 会警告并跳过，
       # 直接用仓库里已提交的 src/fonts/*.woff2 —— 这是预期行为。
-      - run: npm ci
+      # --no-audit/--no-fund：runner 上 audit 请求偶尔会把 npm 拖崩（Exit handler never called）
+      - run: npm ci --no-audit --no-fund
 
       - run: npm run build
 
