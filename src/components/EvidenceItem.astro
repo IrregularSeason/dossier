@@ -5,6 +5,7 @@
  * 没 slug 的物证不渲染链接 —— 不给用户一个 404 的期待。
  */
 import type { CollectionEntry } from 'astro:content';
+import { withBase } from '../lib/url';
 
 type Evidence = CollectionEntry<'dossiers'>['data']['evidence'][number];
 
@@ -15,7 +16,7 @@ interface Props {
 
 const { item, dossierNo } = Astro.props;
 const letter = (i: number) => String.fromCharCode(65 + i);
-const href = item.slug ? `/evidence/${item.slug}/` : null;
+const href = item.slug ? withBase(`/evidence/${item.slug}/`) : null;
 ---
 
 <article class="item">

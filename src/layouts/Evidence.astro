@@ -6,6 +6,8 @@
 import { render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import '../styles/dossier.css';
+import { withBase } from '../lib/url';
+import fontUrl from '../fonts/noto-serif-sc.woff2?url';
 
 interface Props {
   entry: CollectionEntry<'evidence'>;
@@ -14,7 +16,7 @@ interface Props {
 const { entry } = Astro.props;
 const d = entry.data;
 const { Content } = await render(entry);
-const backHref = '/';
+const backHref = withBase('/');
 const backLabel = `回到档案 No. ${d.dossier}`;
 const pageTitle = `卷宗 ${d.dossier}-${d.no} — ${d.title}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -35,7 +37,7 @@ const letter = (i: number) => String.fromCharCode(65 + i);
     <meta property="og:description" content={d.summary} />
     <link
       rel="preload"
-      href="/fonts/noto-serif-sc.woff2"
+      href={fontUrl}
       as="font"
       type="font/woff2"
       crossorigin

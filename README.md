@@ -80,19 +80,20 @@ npm run fonts
 
 > 加了很多文案后字体不变大？那是漏跑了 `npm run fonts`。字体文件里没有的字会掉回系统字体，混排一眼能看出来。
 
-## 部署（Cloudflare Pages）
+## 部署
 
-在 Cloudflare Pages 里连 Git 仓库：
+### GitHub Pages（当前，自动）
 
-- Build command: `npm run build`
-- Build output directory: `dist`
-- Node 版本：20 或以上
+推到 `main` 即触发 `.github/workflows/deploy.yml` → `https://irregularseason.github.io/dossier/`
 
-或者本地直推：
+- 站点是**子路径**部署，所以 `astro.config.mjs` 里 `base: '/dossier'`；所有站内绝对路径都过 `withBase()`（`src/lib/url.ts`），直接写 `/evidence/...` 会在线上 404。
+- 换自定义域名时，把 `site` 和 `base: '/'` 一起改掉。
+- 私有仓库**不能**用 Pages（免费计划），这个仓库已设为 public。
 
-```bash
-npx wrangler pages deploy dist --project-name=dossier
-```
+### Cloudflare Pages（备选）
+
+连 Git 仓库即可：Build command `npm run build`，输出目录 `dist`，Node 20+。
+私有仓库也支持；届时 `base` 要改回 `'/'`。
 
 `public/_headers` 已经写好安全头（CSP 里 `script-src 'none'`，因为这页真的没有 JS）、字体缓存策略。改完记得把 `astro.config.mjs` 里的 `site` 换成正式域名——它决定 canonical。
 

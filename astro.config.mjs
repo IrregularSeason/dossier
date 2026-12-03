@@ -3,7 +3,9 @@ import { defineConfig } from 'astro/config';
 // 纯静态输出：页面上 0 行 JS。
 // 不引入任何集成（React / Tailwind / sitemap），除非真的需要。
 export default defineConfig({
-  site: 'https://example.com',        // 换成你的域名，影响 canonical 与 sitemap
+  // GitHub Pages 项目页：https://<user>.github.io/<repo>/
+  site: 'https://irregularseason.github.io',
+  base: '/dossier',                        // 换自定义域名时改成 '/'
   output: 'static',
   compressHTML: true,
   build: {

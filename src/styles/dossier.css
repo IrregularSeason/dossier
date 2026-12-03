@@ -7,7 +7,7 @@
    文件缺失时浏览器会静默回落到系统宋体，不会报错、不会白屏。 */
 @font-face {
   font-family: "Dossier Serif";
-  src: url("/fonts/noto-serif-sc.woff2") format("woff2");
+  src: url("../fonts/noto-serif-sc.woff2") format("woff2");
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;

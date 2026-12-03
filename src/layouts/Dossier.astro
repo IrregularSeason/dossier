@@ -7,6 +7,8 @@
 import { render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import Row from '../components/Row.astro';
+import { withBase } from '../lib/url';
+import fontUrl from '../fonts/noto-serif-sc.woff2?url';
 import EvidenceItem from '../components/EvidenceItem.astro';
 import '../styles/dossier.css';
 
@@ -52,7 +54,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={d.description} />
     <link
       rel="preload"
-      href="/fonts/noto-serif-sc.woff2"
+      href={fontUrl}
       as="font"
       type="font/woff2"
       crossorigin
@@ -98,7 +100,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
                 <li class:list={[t.state !== 'plain' && t.state]}>
                   <time datetime={t.date}>{t.label}</time>
                   {t.href ? (
-                    <a class="log-link" href={t.href}><span class="what">{t.text}</span></a>
+                    <a class="log-link" href={withBase(t.href)}><span class="what">{t.text}</span></a>
                   ) : (
                     <span class="what">{t.text}</span>
                   )}

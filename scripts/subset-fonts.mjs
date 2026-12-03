@@ -9,7 +9,7 @@
  * 做法：
  *   1. 扫描 src/ 下所有 .astro / .md / .ts，收集真正会出现在页面上的字符；
  *   2. 补上 ASCII 可打印字符与常用中文标点（防止漏字时整段掉字体）；
- *   3. 用 harfbuzz（subset-font）裁成一个 woff2，写到 public/fonts/。
+ *   3. 用 harfbuzz（subset-font）裁成一个 woff2，写到 src/fonts/。
  *
  * 运行：npm run fonts
  * 源字体：fonts/src/NotoSerifSC-VF.ttf（不入库，见 README）
@@ -23,7 +23,7 @@ import subsetFont from 'subset-font';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src');
 const FONT_SRC = join(ROOT, 'fonts/src/NotoSerifSC-VF.ttf');
-const OUT_DIR = join(ROOT, 'public/fonts');
+const OUT_DIR = join(ROOT, 'src/fonts');
 const OUT = join(OUT_DIR, 'noto-serif-sc.woff2');
 
 const EXT = new Set(['.astro', '.md', '.ts', '.mjs', '.html']);
