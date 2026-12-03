@@ -7,7 +7,7 @@ npm install
 npm run dev        # localhost:4321
 npm run build      # → dist/（含字体子集化）
 npm run preview
-npm run pdf        # → out/dossier.pdf（A4，用本机 Chrome 打印）
+npm run pdf        # → out/dossier.pdf（A4 单页，用本机 Chrome 打印）
 ```
 
 ## 改内容
@@ -85,6 +85,7 @@ npx wrangler pages deploy dist --project-name=dossier
 | JS | 0 |
 | 图片 | 0 |
 | 布局验证 | 1440 / 1024 / 768 / 390 四档无横向溢出，标题恒为两行 |
+| 打印 | A4 单页 PDF，305 KB，与网页同源 |
 
 ## 刻意没做的事
 

@@ -355,14 +355,44 @@ sup.fn {
 }
 .colophon p { margin: 0; max-width: 52em; }
 
-/* ── 打印：A4 单页 ── */
+/* ── 打印：A4 双页（网页与 PDF 同源，不维护两套排版） ── */
 @media print {
-  @page { size: A4; margin: 14mm; }
-  body { background: #fff; }
+  @page { size: A4; margin: 13mm 14mm; }
+
+  body { background: #fff; font-size: 13px; line-height: 1.72; }
   body::after { display: none; }
   .sheet { margin: 0; border: 0; box-shadow: none; max-width: none; padding: 0; }
   .crop { display: none; }
-  section { break-inside: avoid; }
-  .item { break-inside: avoid; }
+
+  .masthead { margin-bottom: 22px; padding-bottom: 6px; font-size: 8px; }
+  .row { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; }
+
+  .hero { margin-bottom: 20px; }
+  h1 { font-size: 29px; line-height: 1.22; max-width: none; }
+  .lead { margin-top: 10px; font-size: 11.5px; line-height: 1.7; }
+  .note { font-size: 8.5px; line-height: 1.6; margin-top: 8px; max-width: none; }
+  .stamp { font-size: 9px; padding: 6px 9px 5px; border-width: 1.5px; margin-bottom: 6px; }
+
+  section { padding-top: 12px; }
+  section + section { margin-top: 18px; }
+  .sec-title { margin-bottom: 10px; font-size: 8px; }
+
+  .item { padding: 9px 0; break-inside: avoid; }
+  .item h3 { font-size: 14.5px; line-height: 1.45; margin-bottom: 4px; }
+  .item p { font-size: 11.5px; line-height: 1.65; max-width: none; }
+  .cost { margin-top: 5px; font-size: 9.5px; line-height: 1.6; }
+  .tag { font-size: 8.5px; margin-bottom: 3px; padding-bottom: 2px; }
+
+  .log li { padding: 4px 0; grid-template-columns: 78px minmax(0, 1fr); }
+  .log time { font-size: 9.5px; }
+  .log .what { font-size: 11.5px; line-height: 1.55; }
+
+  .contact .big { font-size: 18px; margin-bottom: 8px; }
+  .mail { font-size: 12px; }
+  .fine { font-size: 10px; line-height: 1.7; margin-top: 8px; }
+
+  .footnote { margin-top: 16px; padding-top: 10px; font-size: 9.5px; }
+  .colophon { margin-top: 14px; padding-top: 8px; font-size: 7.5px; }
+
   a { color: inherit; }
 }
