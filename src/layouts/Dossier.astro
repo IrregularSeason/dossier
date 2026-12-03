@@ -114,9 +114,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
       {
         d.footnote && (
-          <p class="footnote">
-            <b>†</b>
-            {d.footnote}
+          <p class="footnote" id="fn-1">
+            <b>†</b>{d.footnote}
+            <a class="fn-back" href="#fnref-1">↑ 回到正文</a>
           </p>
         )
       }

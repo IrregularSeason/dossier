@@ -1,7 +1,8 @@
 ---
 /**
- * 一件物证：编号 / 标签 / 标题 / 事实 / 代价。
+ * 一件物证：编号 / 标签 / 标题 / 事实 / 代价 / 附件。
  * 「代价」那一行是整页最容易被记住的部分，别省。
+ * 附件用原生 <details>：默认收着，点开才展开 —— 档案袋里抽出一张纸，不用一行 JS。
  */
 import type { CollectionEntry } from 'astro:content';
 
@@ -12,6 +13,7 @@ interface Props {
 }
 
 const { item } = Astro.props;
+const letter = (i: number) => String.fromCharCode(65 + i);
 ---
 
 <article class="item">
@@ -19,9 +21,27 @@ const { item } = Astro.props;
   <div>
     <span class:list={['tag', item.tone === 'muted' && 'muted']}>{item.tag}</span>
     <h3>
-      {item.title}{item.fn && <sup class="fn">†</sup>}
+      {item.title}{item.fn && (
+        <sup class="fn" id="fnref-1"><a href="#fn-1" aria-label="查看脚注">†</a></sup>
+      )}
     </h3>
     <p>{item.body}</p>
     <p class="cost"><span>{item.costLabel}</span> —— {item.cost}</p>
+
+    {
+      item.attachments.length > 0 && (
+        <div class="attachments">
+          {item.attachments.map((att, i) => (
+            <details class="attach">
+              <summary>
+                <span class="att-mark">附件 {letter(i)}</span>
+                <span class="att-label">{att.label}</span>
+              </summary>
+              <div class="attach-body"><p>{att.body}</p></div>
+            </details>
+          ))}
+        </div>
+      )
+    }
   </div>
 </article>

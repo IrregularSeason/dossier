@@ -27,6 +27,10 @@ const dossiers = defineCollection({
       costLabel: z.string(),              // 代价 / 教训 / 进度
       cost: z.string(),
       fn: z.boolean().default(false),     // 是否挂脚注 †
+      attachments: z.array(z.object({     // 附件：默认收着，点开才展开（原生 <details>）
+        label: z.string(),
+        body: z.string(),
+      })).default([]),
     })),
     logLabel: z.string().default('时间线'),
     logNote: z.string().optional(),
