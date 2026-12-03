@@ -28,6 +28,9 @@ const inline = (s: string) =>
 
 const headline = d.headline.split('\n').map(inline).join('<br>');
 const exhibits = d.evidence.filter((e) => e.slug).length;
+const dropped = d.timeline.filter((t) => t.state === 'dropped').length;
+const evidenceNote = `共 ${d.evidence.length} 件${exhibits ? `，${exhibits} 件附卷宗` : ''}`;
+const logNote = `共 ${d.timeline.length} 条${dropped ? `，${dropped} 条已划去` : ''}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -64,7 +67,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       </header>
 
       <!-- 01 命题 -->
-      <Row no="01" label="命题" note={d.heroNote} variant="hero">
+      <Row no="01" label="命题" variant="hero">
         <Fragment slot="rail">
           <span class="stamp" aria-hidden="true">{d.stamp}</span>
         </Fragment>
@@ -75,7 +78,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
       <!-- 02 物证 -->
       <section>
-        <Row no="02" label="物证" note={d.evidenceNote}>
+        <Row no="02" label="物证" note={evidenceNote}>
           <h2 class="sec-title">{d.evidenceLabel}</h2>
           {d.evidence.map((item) => <EvidenceItem item={item} dossierNo={d.no} />)}
         </Row>
@@ -83,7 +86,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
       <!-- 03 时间线 -->
       <section>
-        <Row no="03" label="时间线" note={d.logNote}>
+        <Row no="03" label="时间线" note={logNote}>
           <h2 class="sec-title">{d.logTitle}</h2>
           <ol class="log">
             {
@@ -104,7 +107,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
       <!-- 04 联系 -->
       <section>
-        <Row no="04" label="联系" note={d.contactNote}>
+        <Row no="04" label="联系">
           <div class="contact">
             <p class="big">{d.contact.line}</p>
             <a class="mail" href={`mailto:${d.contact.email}`}>{d.contact.email}</a>

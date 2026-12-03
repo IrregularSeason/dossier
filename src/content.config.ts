@@ -17,7 +17,6 @@ const dossiers = defineCollection({
     headline: z.string(),                 // 用 \n 分行，**粗体** 渲染成 <em>
     heroNote: z.string().optional(),
     evidenceLabel: z.string().default('物证'),
-    evidenceNote: z.string().optional(),
     evidence: z.array(z.object({
       no: z.string(),
       slug: z.string().optional(),        // 有 slug 才链到 /evidence/<slug>/，没有就是死条目
@@ -34,7 +33,6 @@ const dossiers = defineCollection({
       })).default([]),
     })),
     logLabel: z.string().default('时间线'),
-    logNote: z.string().optional(),
     logTitle: z.string().default('最近 / Log'),
     timeline: z.array(z.object({
       date: z.string(),
@@ -43,7 +41,6 @@ const dossiers = defineCollection({
       state: z.enum(['now', 'dropped', 'plain']).default('plain'),
       href: z.string().optional(),        // 指向卷宗或外链
     })),
-    contactNote: z.string().optional(),
     contact: z.object({
       line: z.string(),
       email: z.string(),

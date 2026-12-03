@@ -23,6 +23,8 @@ npm run pdf        # → out/dossier.pdf（A4 单页，用本机 Chrome 打印�
 
 正文（frontmatter 后的 markdown）是首屏下面那段自我介绍。
 
+边栏那两行（`共 3 件，3 件附卷宗` / `共 6 条，1 条已划去`）是**由数据数出来的**，不要手写进 md——写了会跟内容对不上。
+
 改完文案后需要重新生成字体子集：`npm run fonts`（`npm run build` 已包含）。
 
 ## 卷宗（物证详情页）
