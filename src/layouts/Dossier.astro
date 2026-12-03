@@ -27,6 +27,7 @@ const inline = (s: string) =>
     .replace(/\*\*(.+?)\*\*/g, '<em>$1</em>');
 
 const headline = d.headline.split('\n').map(inline).join('<br>');
+const exhibits = d.evidence.filter((e) => e.slug).length;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -59,7 +60,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         <span class="no">档案 No. {d.no}</span>
         <span>建档 {d.created}</span>
         <span>最后校对 {d.updated}</span>
-        <span>共 1 张 · 无下一页</span>
+        <span>{exhibits > 0 ? `共 1 张 · 附属卷宗 ${exhibits} 份` : '共 1 张 · 无下一页'}</span>
       </header>
 
       <!-- 01 命题 -->
@@ -76,7 +77,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <section>
         <Row no="02" label="物证" note={d.evidenceNote}>
           <h2 class="sec-title">{d.evidenceLabel}</h2>
-          {d.evidence.map((item) => <EvidenceItem item={item} />)}
+          {d.evidence.map((item) => <EvidenceItem item={item} dossierNo={d.no} />)}
         </Row>
       </section>
 
@@ -89,7 +90,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
               d.timeline.map((t) => (
                 <li class:list={[t.state !== 'plain' && t.state]}>
                   <time datetime={t.date}>{t.label}</time>
-                  <span class="what">{t.text}</span>
+                  {t.href ? (
+                    <a class="log-link" href={t.href}><span class="what">{t.text}</span></a>
+                  ) : (
+                    <span class="what">{t.text}</span>
+                  )}
                 </li>
               ))
             }

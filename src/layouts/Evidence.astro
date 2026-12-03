@@ -1,0 +1,102 @@
+---
+/**
+ * 卷宗：一条物证的详情页。
+ * 索引页给结论，这里给材料 —— 背景、约束、做法、失败信号、原始附件。
+ */
+import { render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import '../styles/dossier.css';
+
+interface Props {
+  entry: CollectionEntry<'evidence'>;
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const backHref = '/';
+const backLabel = `回到档案 No. ${d.dossier}`;
+const pageTitle = `卷宗 ${d.dossier}-${d.no} — ${d.title}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const letter = (i: number) => String.fromCharCode(65 + i);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={d.summary} />
+    <link rel="canonical" href={canonical} />
+    <meta name="color-scheme" content="light" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={d.summary} />
+    <link
+      rel="preload"
+      href="/fonts/noto-serif-sc.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+  </head>
+
+  <body>
+    <main class="sheet">
+      <i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i>
+
+      <header class="masthead">
+        <span class="no">卷宗 No. {d.dossier}-{d.no}</span>
+        <span>隶属 档案 No. {d.dossier}</span>
+        <span>最后校对 {d.updated}</span>
+        <span>共 1 张 · 无下一页</span>
+      </header>
+
+      <a class="back" href={backHref}>← {backLabel}</a>
+
+      <!-- 卷首 -->
+      <div class="record">
+        <span class="tag">{d.tag}</span>
+        <h1>{d.title}</h1>
+        {d.subtitle && <p class="subtitle">{d.subtitle}</p>}
+
+        <dl class="ledger">
+          <div><dt>时间</dt><dd>{d.period}</dd></div>
+          <div><dt>角色</dt><dd>{d.role}</dd></div>
+          {d.facts.map((f) => (
+            <div><dt>{f.k}</dt><dd>{f.v}</dd></div>
+          ))}
+        </dl>
+      </div>
+
+      <!-- 正文 -->
+      <div class="record-body">
+        <Content />
+      </div>
+
+      <!-- 附件 -->
+      {
+        d.attachments.length > 0 && (
+          <section class="record-attach">
+            <h2 class="sec-title">附件 / Exhibits</h2>
+            {d.attachments.map((att, i) => (
+              <details class="attach" open={i === 0}>
+                <summary>
+                  <span class="att-mark">附件 {letter(i)}</span>
+                  <span class="att-label">{att.label}</span>
+                </summary>
+                <div class="attach-body"><p>{att.body}</p></div>
+              </details>
+            ))}
+          </section>
+        )
+      }
+
+      <footer class="colophon">
+        <p>{backLabel} <a class="back-inline" href={backHref}>← 返回</a></p>
+        <p>本页是静态 HTML：无脚本、不收集任何东西。</p>
+      </footer>
+    </main>
+  </body>
+</html>

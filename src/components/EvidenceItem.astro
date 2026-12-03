@@ -1,8 +1,8 @@
 ---
 /**
- * 一件物证：编号 / 标签 / 标题 / 事实 / 代价 / 附件。
- * 「代价」那一行是整页最容易被记住的部分，别省。
- * 附件用原生 <details>：默认收着，点开才展开 —— 档案袋里抽出一张纸，不用一行 JS。
+ * 一件物证：编号 / 标签 / 标题 / 事实 / 代价 / 附件 / 卷宗链接。
+ * 有 slug 的物证，标题和末尾的「卷宗 No. 037-01」都指向详情页。
+ * 没 slug 的物证不渲染链接 —— 不给用户一个 404 的期待。
  */
 import type { CollectionEntry } from 'astro:content';
 
@@ -10,10 +10,12 @@ type Evidence = CollectionEntry<'dossiers'>['data']['evidence'][number];
 
 interface Props {
   item: Evidence;
+  dossierNo: string;
 }
 
-const { item } = Astro.props;
+const { item, dossierNo } = Astro.props;
 const letter = (i: number) => String.fromCharCode(65 + i);
+const href = item.slug ? `/evidence/${item.slug}/` : null;
 ---
 
 <article class="item">
@@ -21,7 +23,8 @@ const letter = (i: number) => String.fromCharCode(65 + i);
   <div>
     <span class:list={['tag', item.tone === 'muted' && 'muted']}>{item.tag}</span>
     <h3>
-      {item.title}{item.fn && (
+      {href ? <a class="item-link" href={href}>{item.title}</a> : item.title}
+      {item.fn && (
         <sup class="fn" id="fnref-1"><a href="#fn-1" aria-label="查看脚注">†</a></sup>
       )}
     </h3>
@@ -41,6 +44,14 @@ const letter = (i: number) => String.fromCharCode(65 + i);
             </details>
           ))}
         </div>
+      )
+    }
+
+    {
+      href && (
+        <a class="exhibit" href={href}>
+          卷宗 No. {dossierNo}-{item.no} · 完整材料 <span aria-hidden="true">→</span>
+        </a>
       )
     }
   </div>

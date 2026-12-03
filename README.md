@@ -25,6 +25,24 @@ npm run pdf        # → out/dossier.pdf（A4 单页，用本机 Chrome 打印�
 
 改完文案后需要重新生成字体子集：`npm run fonts`（`npm run build` 已包含）。
 
+## 卷宗（物证详情页）
+
+索引页只放结论，过程放卷宗。`src/content/evidence/<slug>.md` → `/evidence/<slug>/`。
+
+**索引页要不要链过去，由数据决定**：物证的 frontmatter 里写了 `slug` 才渲染链接（标题 + 末尾那行「卷宗 No. 037-01 · 完整材料 →」）。没写 slug 就是死条目——不会给访客一个 404 的期待。时间线同理，写了 `href` 才可点：
+
+```yaml
+timeline:
+  - date: "2024-03"
+    label: "2024.03"
+    text: "库存系统全量上线，交给客户自己维护"
+    href: "/evidence/inventory-system/"
+```
+
+卷宗页结构：卷首（标签 / 标题 / 副标题 / 登记表：时间·角色·规模·结果）→ 正文（markdown，`##` 渲染成等宽小节标签）→ 附件（第一条默认展开）→ 返回档案。
+
+报头上那句「附属卷宗 N 份」是数出来的，加了卷宗自动变。
+
 ## 加第二份档案
 
 1. 新建 `src/content/dossiers/no-038.md`；
@@ -85,7 +103,8 @@ npx wrangler pages deploy dist --project-name=dossier
 | JS | 0 |
 | 图片 | 0 |
 | 布局验证 | 1440 / 1024 / 768 / 390 四档无横向溢出，标题恒为两行 |
-| 交互 | 3 个附件折叠 + 1 组脚注锚点，**仍然 0 行 JS** |
+| 页面数 | 4（索引 1 + 卷宗 3），内部链接 6 条全部 200 |
+| 交互 | 附件折叠 + 脚注锚点 + 索引↔卷宗跳转，**仍然 0 行 JS** |
 | 打印 | A4 单页 PDF，351 KB，与网页同源 |
 
 ## 交互

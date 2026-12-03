@@ -337,6 +337,121 @@ sup.fn a:hover { border-bottom-color: var(--accent); }
   color: var(--ink-soft);
 }
 
+
+/* ── 索引页 → 卷宗 ── */
+.item-link {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+}
+.item-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.exhibit {
+  display: inline-block;
+  margin-top: 18px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+  border-bottom: 1px dotted var(--rule);
+  padding-bottom: 3px;
+}
+.exhibit:hover { color: var(--accent); border-bottom: 1px solid var(--accent); }
+
+.log-link { text-decoration: none; }
+.log-link .what { border-bottom: 1px dotted var(--rule); }
+.log-link:hover .what { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ── 卷宗页 ── */
+.back {
+  display: inline-block;
+  margin-bottom: clamp(26px, 4vw, 40px);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--ink-faint);
+}
+.back:hover { color: var(--accent); }
+
+.record { margin-bottom: clamp(36px, 5vw, 56px); }
+.record .tag { margin-bottom: 14px; }
+.record h1 {
+  margin: 0;
+  font-size: clamp(1.55rem, 3.6vw, 2.5rem);
+  line-height: 1.4;
+  font-weight: 600;
+  max-width: 22em;
+  text-wrap: pretty;
+}
+.record .subtitle {
+  margin: 14px 0 0;
+  font-size: clamp(14px, 1.45vw, 16.5px);
+  line-height: 1.85;
+  color: var(--ink-soft);
+  max-width: 30em;
+}
+
+/* 卷首的字段表：像一张登记表 */
+.ledger {
+  margin: clamp(26px, 4vw, 38px) 0 0;
+  border-top: 1px solid var(--ink);
+  max-width: 44em;
+}
+.ledger > div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: clamp(12px, 2vw, 24px);
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.ledger dt {
+  margin: 0;
+  padding-top: 0.3em;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: var(--ink-faint);
+}
+.ledger dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ink);
+}
+
+/* 卷宗正文 */
+.record-body { max-width: 40em; }
+.record-body h2 {
+  margin: clamp(32px, 4vw, 46px) 0 12px;
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  padding-top: 10px;
+  border-top: 1px solid var(--rule-soft);
+}
+.record-body h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.record-body p { margin: 0 0 1.05em; color: var(--ink-soft); }
+.record-body p:last-child { margin-bottom: 0; }
+.record-body strong { color: var(--ink); font-weight: 600; }
+
+.record-attach {
+  margin-top: clamp(48px, 7vw, 80px);
+  padding-top: clamp(22px, 3vw, 30px);
+  border-top: 1px solid var(--rule);
+}
+.record-attach .attach { margin-top: 12px; }
+
+.colophon .back-inline { border-bottom: 1px dotted var(--rule); }
+.colophon .back-inline:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+@media (max-width: 520px) {
+  .ledger > div { grid-template-columns: 76px minmax(0, 1fr); }
+}
+
 /* ── 时间线 ── */
 .log { list-style: none; margin: 0; padding: 0; max-width: 44em; }
 .log li {
@@ -434,20 +549,20 @@ sup.fn a:hover { border-bottom-color: var(--accent); }
   .sheet { margin: 0; border: 0; box-shadow: none; max-width: none; padding: 0; }
   .crop { display: none; }
 
-  .masthead { margin-bottom: 16px; padding-bottom: 6px; font-size: 8px; }
+  .masthead { margin-bottom: 12px; padding-bottom: 6px; font-size: 8px; }
   .row { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; }
 
-  .hero { margin-bottom: 14px; }
+  .hero { margin-bottom: 8px; }
   h1 { font-size: 26px; line-height: 1.2; max-width: none; }
   .lead { margin-top: 10px; font-size: 11.5px; line-height: 1.7; }
   .note { font-size: 8.5px; line-height: 1.6; margin-top: 8px; max-width: none; }
   .stamp { font-size: 9px; padding: 6px 9px 5px; border-width: 1.5px; margin-bottom: 6px; }
 
-  section { padding-top: 12px; }
+  section { padding-top: 9px; }
   section + section { margin-top: 13px; }
   .sec-title { margin-bottom: 10px; font-size: 8px; }
 
-  .item { padding: 7px 0; break-inside: avoid; }
+  .item { padding: 6px 0; break-inside: avoid; }
   .item h3 { font-size: 13.5px; line-height: 1.4; margin-bottom: 3px; }
   .item p { font-size: 11px; line-height: 1.6; max-width: none; }
   .cost { margin-top: 5px; font-size: 9.5px; line-height: 1.6; }
@@ -463,6 +578,8 @@ sup.fn a:hover { border-bottom-color: var(--accent); }
 
   .footnote { margin-top: 11px; padding-top: 8px; font-size: 9.5px; }
   .attach-body { display: none !important; }
+  /* 纸上不需要「点击查看」，卷宗链接不进 PDF */
+  .exhibit { display: none !important; }
   .attach { margin-top: 4px; padding-left: 9px; }
   .attach > summary { font-size: 8px; }
   .colophon { margin-top: 9px; padding-top: 7px; font-size: 7.5px; }
