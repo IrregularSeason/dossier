@@ -29,7 +29,11 @@ const inline = (s: string) =>
 const headline = d.headline.split('\n').map(inline).join('<br>');
 const exhibits = d.evidence.filter((e) => e.slug).length;
 const dropped = d.timeline.filter((t) => t.state === 'dropped').length;
-const evidenceNote = `共 ${d.evidence.length} 件${exhibits ? `，${exhibits} 件附卷宗` : ''}`;
+const total = d.evidence.length;
+const evidenceNote =
+  exhibits === 0 ? `共 ${total} 件`
+  : exhibits === total ? `共 ${total} 件 · 全部附卷宗`
+  : `共 ${total} 件 · ${exhibits} 件附卷宗`;
 const logNote = `共 ${d.timeline.length} 条${dropped ? `，${dropped} 条已划去` : ''}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
