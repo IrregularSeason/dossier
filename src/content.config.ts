@@ -53,7 +53,7 @@ const dossiers = defineCollection({
 
 /**
  * 卷宗：一条物证的完整材料。列表页给结论，这里给过程。
- * 文件 id 就是 URL 段：src/content/evidence/inventory-system.md → /evidence/inventory-system/
+ * 文件 id 就是 URL 段：src/content/evidence/diagnosis-platform.md → /evidence/diagnosis-platform/
  */
 const evidence = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/evidence' }),
